@@ -40,8 +40,8 @@ cleanly.** Every divergence we add is future merge cost. So:
 
 - **`master` mirrors upstream exactly** — never commit fork work to it. That's what keeps
   `merge-upstream` a clean fast-forward.
-- **Fork work lives on `starla-main`** (this doc, and creative modules). Sync = fast-forward
-  `master`, then merge `master` into `starla-main`.
+- **Fork work lives on `StrangeReel`** (this doc, and creative modules). Sync = fast-forward
+  `master`, then merge `master` into `StrangeReel`.
 - `plex-adapter` + tag `archive/plex-adapter-step1-3` — our superseded independent Plex work,
   kept as a record. Do not build on it.
 
@@ -52,7 +52,7 @@ cleanly.** Every divergence we add is future merge cost. So:
 gh api -X POST /repos/StarlaDeer/halcyon-video/merge-upstream -f branch=master
 git fetch origin master && git checkout master && git merge --ff-only origin/master
 # then bring it into the fork line:
-git checkout starla-main && git merge master
+git checkout StrangeReel && git merge master
 ```
 
 ## Architecture at a glance (v0.11.0)
@@ -109,7 +109,7 @@ library. Treat "demo mode still looks right" as the creative checkpoint.
 
 The commit log is the fork's own record — write each commit for the person reading history.
 
-- **Branch discipline:** fork work on `starla-main`, never on `master` (see above).
+- **Branch discipline:** fork work on `StrangeReel`, never on `master` (see above).
 - **Never push without Rikka asking.** Local by default.
 - **Every commit builds green** (`npm run test` + `npm run build`) — never commit red. A
   data-only change (brand pack under `user-assets/`) can note `Verified: data-only`.
